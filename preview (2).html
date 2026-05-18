@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SPACE STEM Apple Multiplication Collector</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Segoe UI',sans-serif;
+overflow:hidden;
+background:
+linear-gradient(
+180deg,
+#020024 0%,
+#090979 45%,
+#00d4ff 100%
+);
+color:white;
+}
+
+/* SPACE BACKGROUND */
+
+.stars{
+position:fixed;
+inset:0;
+overflow:hidden;
+z-index:-2;
+}
+
+.star{
+position:absolute;
+background:white;
+border-radius:50%;
+animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+from{
+opacity:0.2;
+}
+to{
+opacity:1;
+}
+}
+
+/* FLOATING PLANETS */
+
+.planet{
+position:absolute;
+border-radius:50%;
+filter:blur(1px);
+opacity:0.9;
+animation:floatPlanet 10s ease-in-out infinite;
+}
+
+.planet1{
+width:120px;
+height:120px;
+background:
+radial-gradient(circle,#ff9800,#ff5722);
+top:80px;
+left:50px;
+}
+
+.planet2{
+width:180px;
+height:180px;
+background:
+radial-gradient(circle,#00e5ff,#2979ff);
+bottom:-40px;
+right:-40px;
+animation-delay:3s;
+}
+
+@keyframes floatPlanet{
+0%,100%{
+transform:translateY(0px);
+}
+50%{
+transform:translateY(-20px);
+}
+}
+
+/* START SCREEN */
+
+#startScreen,
+#endScreen{
+position:fixed;
+inset:0;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+z-index:999;
+background:
+linear-gradient(
+135deg,
+rgba(2,0,36,0.95),
+rgba(9,9,121,0.95),
+rgba(0,212,255,0.95)
+);
+}
+
+.card{
+background:rgba(255,255,255,0.12);
+backdrop-filter:blur(18px);
+padding:35px;
+border-radius:30px;
+width:100%;
+max-width:550px;
+text-align:center;
+border:1px solid rgba(255,255,255,0.2);
+box-shadow:
+0 10px 40px rgba(0,0,0,0.25);
+}
+
+.title{
+font-size:38px;
+font-weight:900;
+color:#fff176;
+margin-bottom:10px;
+text-shadow:
+0 0 15px rgba(255,241,118,0.5);
+}
+
+.subtitle{
+font-size:18px;
+line-height:1.6;
+margin-bottom:20px;
+}
+
+/* HERO */
+
+.hero{
+height:240px;
+border-radius:24px;
+position:relative;
+overflow:hidden;
+background:
+linear-gradient(
+180deg,
+#091540 0%,
+#0f3460 55%,
+#16213e 100%
+);
+margin-bottom:20px;
+display:flex;
+justify-content:flex-end;
+align-items:center;
+flex-direction:column;
+}
+
+.hero-stars{
+position:absolute;
+inset:0;
+}
+
+.hero-star{
+position:absolute;
+width:3px;
+height:3px;
+background:white;
+border-radius:50%;
+}
+
+.astronaut{
+font-size:70px;
+animation:floatAstronaut 3s ease-in-out infinite;
+margin-bottom:10px;
+}
+
+@keyframes floatAstronaut{
+0%,100%{
+transform:translateY(0px);
+}
+50%{
+transform:translateY(-10px);
+}
+}
+
+.math-box{
+background:rgba(255,255,255,0.9);
+padding:12px 22px;
+border-radius:20px;
+font-size:24px;
+font-weight:900;
+color:#ff5722;
+margin-bottom:20px;
+}
+
+/* INPUT */
+
+input{
+width:100%;
+padding:15px;
+margin:10px 0;
+border:none;
+border-radius:16px;
+font-size:16px;
+background:rgba(255,255,255,0.92);
+}
+
+/* BUTTON */
+
+.main-btn{
+width:100%;
+padding:16px;
+border:none;
+border-radius:18px;
+background:
+linear-gradient(
+135deg,
+#ff9800,
+#ff5722
+);
+color:white;
+font-size:18px;
+font-weight:900;
+cursor:pointer;
+margin-top:15px;
+box-shadow:
+0 8px 20px rgba(255,87,34,0.45);
+transition:0.2s;
+}
+
+.main-btn:hover{
+transform:scale(1.03);
+}
+
+/* GAME */
+
+#gameContainer{
+display:none;
+padding:18px;
+}
+
+.game-wrapper{
+display:flex;
+justify-content:center;
+align-items:flex-start;
+gap:18px;
+flex-wrap:wrap;
+}
+
+/* CAMERA */
+
+.camera-panel{
+width:320px;
+background:rgba(255,255,255,0.12);
+backdrop-filter:blur(15px);
+padding:18px;
+border-radius:24px;
+border:1px solid rgba(255,255,255,0.2);
+}
+
+.status{
+background:rgba(255,255,255,0.12);
+padding:12px;
+border-radius:14px;
+font-weight:bold;
+margin-bottom:14px;
+}
+
+video{
+width:100%;
+border-radius:18px;
+background:black;
+transform:scaleX(-1);
+}
+
+/* GAME PANEL */
+
+.game-panel{
+position:relative;
+background:rgba(255,255,255,0.12);
+backdrop-filter:blur(15px);
+padding:18px;
+border-radius:28px;
+border:1px solid rgba(255,255,255,0.2);
+}
+
+.top-ui{
+position:absolute;
+top:18px;
+left:18px;
+right:18px;
+display:flex;
+justify-content:space-between;
+gap:10px;
+flex-wrap:wrap;
+z-index:20;
+}
+
+.ui-box{
+background:rgba(255,255,255,0.18);
+padding:12px 16px;
+border-radius:18px;
+font-weight:bold;
+}
+
+.question-box{
+font-size:22px;
+color:#fff176;
+}
+
+.timer-box{
+color:#d1f3ff;
+}
+
+.score-box{
+color:#d4ffea;
+}
+
+.life-box{
+color:#ff8a80;
+}
+
+#gameCanvas{
+border-radius:24px;
+display:block;
+background:
+linear-gradient(
+180deg,
+#091540 0%,
+#0f3460 55%,
+#16213e 100%
+);
+}
+
+/* CONTROLS */
+
+.controls{
+display:flex;
+gap:10px;
+margin-top:15px;
+}
+
+.controls button{
+flex:1;
+padding:14px;
+border:none;
+border-radius:16px;
+font-weight:bold;
+cursor:pointer;
+color:white;
+}
+
+.pause-btn{
+background:#ff9800;
+}
+
+.reset-btn{
+background:#2196f3;
+}
+
+/* END */
+
+#endScreen{
+display:none;
+}
+
+.final-score{
+font-size:90px;
+font-weight:900;
+color:#fff176;
+margin:20px 0;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+body{
+overflow:auto;
+}
+
+#gameCanvas{
+width:100%;
+height:auto;
+}
+
+.camera-panel{
+width:100%;
+max-width:500px;
+}
+
+.title{
+font-size:30px;
+}
+
+.question-box{
+font-size:18px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- STARS -->
+
+<div class="stars" id="stars"></div>
+
+<div class="planet planet1"></div>
+<div class="planet planet2"></div>
+
+<!-- START -->
+
+<div id="startScreen">
+
+<div class="card">
+
+<div class="title">
+🚀 SPACE STEM MATH
+</div>
+
+<div class="subtitle">
+Apple Multiplication Collector<br>
+SMK Tanjong Bunga<br>
+Created by Cikgu Maizan
+</div>
+
+<div class="hero">
+
+<div class="hero-stars" id="heroStars"></div>
+
+<div class="astronaut">
+👨‍🚀
+</div>
+
+<div class="math-box">
+8 × 7 = 56
+</div>
+
+</div>
+
+<input type="text" id="playerName" placeholder="👦 Nama Murid">
+
+<input type="text" id="playerClass" placeholder="🏫 Kelas">
+
+<button class="main-btn" id="startBtn">
+▶️ MULAKAN MISI ANGKASA
+</button>
+
+</div>
+
+</div>
+
+<!-- GAME -->
+
+<div id="gameContainer">
+
+<div class="game-wrapper">
+
+<!-- CAMERA -->
+
+<div class="camera-panel">
+
+<div class="status" id="statusText">
+📷 Kamera sedang diaktifkan...
+</div>
+
+<video id="video" autoplay playsinline muted></video>
+
+<div class="controls">
+
+<button class="pause-btn" id="pauseBtn">
+⏸️ Jeda
+</button>
+
+<button class="reset-btn" onclick="location.reload()">
+🔄 Reset
+</button>
+
+</div>
+
+</div>
+
+<!-- GAME -->
+
+<div class="game-panel">
+
+<div class="top-ui">
+
+<div class="ui-box question-box" id="questionText">
+3 × 4 = ?
+</div>
+
+<div class="ui-box timer-box">
+⏰ <span id="timer">03:00</span>
+</div>
+
+<div class="ui-box score-box">
+⭐ <span id="score">0</span>
+</div>
+
+<div class="ui-box life-box">
+❤️ <span id="life">3</span>
+</div>
+
+</div>
+
+<canvas id="gameCanvas" width="430" height="720"></canvas>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- END -->
+
+<div id="endScreen">
+
+<div class="card">
+
+<div class="title">
+🎉 MISI SELESAI
+</div>
+
+<div class="subtitle" id="resultText"></div>
+
+<div class="final-score" id="finalScore">
+0
+</div>
+
+<button class="main-btn" onclick="location.reload()">
+🚀 MAIN SEMULA
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+/* STARS */
+
+for(let i=0;i<120;i++){
+
+const star=document.createElement("div");
+
+star.classList.add("star");
+
+star.style.width=Math.random()*3+"px";
+star.style.height=star.style.width;
+
+star.style.left=Math.random()*100+"%";
+star.style.top=Math.random()*100+"%";
+
+star.style.animationDelay=Math.random()*3+"s";
+
+document.getElementById("stars").appendChild(star);
+
+}
+
+/* HERO STARS */
+
+for(let i=0;i<40;i++){
+
+const star=document.createElement("div");
+
+star.classList.add("hero-star");
+
+star.style.left=Math.random()*100+"%";
+star.style.top=Math.random()*100+"%";
+
+document.getElementById("heroStars").appendChild(star);
+
+}
+
+/* ELEMENTS */
+
+const canvas=document.getElementById("gameCanvas");
+const ctx=canvas.getContext("2d");
+
+const questionText=document.getElementById("questionText");
+const timerText=document.getElementById("timer");
+const scoreText=document.getElementById("score");
+const lifeText=document.getElementById("life");
+
+let score=0;
+let life=3;
+
+let paused=false;
+let gameStarted=false;
+
+let gameTime=180;
+
+let correctAnswer=0;
+
+let apples=[];
+
+const basket={
+x:170,
+y:640,
+width:110,
+height:50
+};
+
+/* PLAYER */
+
+let playerName="";
+let playerClass="";
+
+/* CAMERA */
+
+const video=document.getElementById("video");
+
+async function startCamera(){
+
+try{
+
+const stream=
+await navigator.mediaDevices.getUserMedia({
+video:true,
+audio:false
+});
+
+video.srcObject=stream;
+
+document.getElementById("statusText")
+.innerHTML="✅ Kamera aktif";
+
+}catch(err){
+
+document.getElementById("statusText")
+.innerHTML="❌ Kamera gagal diakses";
+
+}
+
+}
+
+/* START */
+
+document.getElementById("startBtn")
+.addEventListener("click",()=>{
+
+playerName=
+document.getElementById("playerName")
+.value.trim();
+
+playerClass=
+document.getElementById("playerClass")
+.value.trim();
+
+if(playerName===""||playerClass===""){
+
+alert("Sila isi nama dan kelas.");
+
+return;
+
+}
+
+document.getElementById("startScreen")
+.style.display="none";
+
+document.getElementById("gameContainer")
+.style.display="block";
+
+gameStarted=true;
+
+generateQuestion();
+
+startTimer();
+
+startCamera();
+
+});
+
+/* QUESTION */
+
+function generateQuestion(){
+
+const a=
+Math.floor(Math.random()*12)+1;
+
+const b=
+Math.floor(Math.random()*12)+1;
+
+correctAnswer=a*b;
+
+questionText.innerHTML=
+`${a} × ${b} = ?`;
+
+}
+
+/* APPLE IMAGE */
+
+const appleImg=new Image();
+
+appleImg.src=
+"https://img.icons8.com/fluency/96/apple.png";
+
+/* CREATE APPLES */
+
+function createApple(){
+
+const correct=
+Math.random()<0.25;
+
+let value;
+
+if(correct){
+
+value=correctAnswer;
+
+}else{
+
+do{
+
+value=
+Math.floor(Math.random()*144)+1;
+
+}
+while(value===correctAnswer);
+
+}
+
+apples.push({
+
+x:Math.random()*(canvas.width-60),
+y:-60,
+size:60,
+speed:2+Math.random()*2,
+value:value
+
+});
+
+}
+
+/* DRAW */
+
+function drawGame(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+/* STARS */
+
+for(let i=0;i<40;i++){
+
+ctx.fillStyle="rgba(255,255,255,0.4)";
+
+ctx.beginPath();
+
+ctx.arc(
+Math.random()*canvas.width,
+Math.random()*500,
+1.5,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+}
+
+/* PLANETS */
+
+ctx.beginPath();
+
+ctx.arc(360,120,60,0,Math.PI*2);
+
+ctx.fillStyle="#ff9800";
+
+ctx.fill();
+
+ctx.beginPath();
+
+ctx.arc(90,240,40,0,Math.PI*2);
+
+ctx.fillStyle="#00e5ff";
+
+ctx.fill();
+
+/* GROUND */
+
+ctx.fillStyle="#2ed573";
+
+ctx.fillRect(0,600,canvas.width,120);
+
+/* BASKET */
+
+ctx.fillStyle="#607d8b";
+
+ctx.fillRect(
+basket.x,
+basket.y,
+basket.width,
+basket.height
+);
+
+ctx.fillStyle="#90a4ae";
+
+ctx.fillRect(
+basket.x+10,
+basket.y-10,
+basket.width-20,
+15
+);
+
+/* APPLES */
+
+apples.forEach((apple,index)=>{
+
+apple.y += apple.speed;
+
+ctx.drawImage(
+appleImg,
+apple.x,
+apple.y,
+apple.size,
+apple.size
+);
+
+ctx.fillStyle="white";
+
+ctx.font="bold 20px Arial";
+
+ctx.textAlign="center";
+
+ctx.fillText(
+apple.value,
+apple.x + apple.size/2,
+apple.y + 38
+);
+
+/* COLLISION */
+
+if(
+apple.y + apple.size > basket.y &&
+apple.x + apple.size > basket.x &&
+apple.x < basket.x + basket.width
+){
+
+if(apple.value===correctAnswer){
+
+score++;
+
+scoreText.innerHTML=score;
+
+generateQuestion();
+
+}else{
+
+life--;
+
+lifeText.innerHTML=life;
+
+if(life<=0){
+
+endGame();
+
+}
+
+}
+
+apples.splice(index,1);
+
+}
+
+/* REMOVE */
+
+if(apple.y>canvas.height){
+
+apples.splice(index,1);
+
+}
+
+});
+
+}
+
+/* LOOP */
+
+function animate(){
+
+if(gameStarted&&!paused){
+
+drawGame();
+
+}
+
+requestAnimationFrame(animate);
+
+}
+
+animate();
+
+/* APPLES */
+
+setInterval(()=>{
+
+if(gameStarted&&!paused){
+
+createApple();
+
+}
+
+},900);
+
+/* TIMER */
+
+function startTimer(){
+
+const timer=
+setInterval(()=>{
+
+if(!paused){
+
+gameTime--;
+
+const minutes=
+Math.floor(gameTime/60);
+
+const seconds=
+gameTime%60;
+
+timerText.innerHTML=
+`${String(minutes).padStart(2,"0")}:${String(seconds).padStart(2,"0")}`;
+
+if(gameTime<=0){
+
+clearInterval(timer);
+
+endGame();
+
+}
+
+}
+
+},1000);
+
+}
+
+/* END */
+
+function endGame(){
+
+gameStarted=false;
+
+document.getElementById("gameContainer")
+.style.display="none";
+
+document.getElementById("endScreen")
+.style.display="flex";
+
+document.getElementById("resultText")
+.innerHTML=
+`${playerName}<br>${playerClass}`;
+
+document.getElementById("finalScore")
+.innerHTML=score;
+
+}
+
+/* PAUSE */
+
+document.getElementById("pauseBtn")
+.addEventListener("click",()=>{
+
+paused=!paused;
+
+});
+
+/* TOUCH CONTROL */
+
+canvas.addEventListener("touchmove",(e)=>{
+
+const rect=
+canvas.getBoundingClientRect();
+
+const touchX=
+e.touches[0].clientX-rect.left;
+
+basket.x=
+touchX-basket.width/2;
+
+});
+
+/* MOUSE */
+
+canvas.addEventListener("mousemove",(e)=>{
+
+const rect=
+canvas.getBoundingClientRect();
+
+basket.x=
+e.clientX-rect.left-basket.width/2;
+
+});
+
+</script>
+
+</body>
+</html>
